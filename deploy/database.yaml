@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pac-demo-database
+  namespace: pac-demo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: pac-demo-database
+  template:
+    metadata:
+      labels:
+        app: pac-demo-database
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:16
+          ports:
+            - containerPort: 5432
+          env:
+            - name: POSTGRES_DB
+              value: pac_demo
+            - name: POSTGRES_USER
+              value: pac_demo

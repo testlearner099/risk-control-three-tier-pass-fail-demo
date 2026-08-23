@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pac-demo-backend
+  namespace: pac-demo
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: pac-demo-backend
+  template:
+    metadata:
+      labels:
+        app: pac-demo-backend
+    spec:
+      containers:
+        - name: backend
+          image: pac-demo/backend:latest
+          ports:
+            - containerPort: 8000
