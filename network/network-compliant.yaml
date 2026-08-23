@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: network-policy-fixture
+data:
+  publicAccess: "false"
+  privateSubnet: "true"
+  allowedInboundPorts: "443"
+  unencryptedProtocolsAllowed: "false"
